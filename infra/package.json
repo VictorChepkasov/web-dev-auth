@@ -1,0 +1,16 @@
+{
+  "name": "infra",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=9.0.0"
+  },
+  "description": "Данный репозиторий содержит реализацию формы авторизации в трех вариантах: на нативных технологиях, с подключением инфраструктуры и на фреймворке React.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

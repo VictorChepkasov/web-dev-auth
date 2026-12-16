@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация | Native</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="page-header">
+        <h1 class="logo">Victor(y)</h1>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <section class="auth-section" aria-labelledby="auth-heading">
+            <div class="auth-container">
+                <h2 id="auth-heading" class="auth-title">Вход в аккаунт</h2>
+                
+                <!-- Кнопки соцсетей -->
+                <div class="social-login">
+                    <button type="button" class="social-btn" aria-label="Войти через Google">Google</button>
+                    <button type="button" class="social-btn" aria-label="Войти через GitHub">GitHub</button>
+                    <button type="button" class="social-btn" aria-label="Войти через VK">VK</button>
+                </div>
+
+                <div class="divider"><span>или</span></div>
+
+                <!-- Форма -->
+                <form id="login-form" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="mapl@example.com"
+                            aria-required="true"
+                            aria-describedby="email-error"
+                            autocomplete="username"
+                        >
+                        <span id="email-error" class="error-message" role="alert" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Хотя бы не 12345"
+                            aria-required="true"
+                            aria-describedby="password-error"
+                            autocomplete="current-password"
+                        >
+                        <span id="password-error" class="error-message" role="alert" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="remember" name="remember" class="form-checkbox">
+                        <label for="remember" class="checkbox-label">Запомни меня</label>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-btn">
+                        <span class="btn-text">Войти</span>
+                        <span class="btn-loader" aria-hidden="true"></span>
+                    </button>
+                    
+                    <!-- Общее сообщение об успехе/ошибке -->
+                    <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="page-footer">
+        <p>&copy; Шёл 2026г. Все права беззащитны.</p>
+    </footer>
+
+    <!-- Конфетти для пасхалки -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
