@@ -1,0 +1,54 @@
+.button {
+  font-family: inherit;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.1s ease, background 0.3s ease;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  padding: 0.85rem;
+  background: linear-gradient(135deg, #23a6d5, #23d5ab);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.primary:hover:not(:disabled) { opacity: 0.9; }
+.primary:active:not(:disabled) { transform: scale(0.98); }
+
+.social {
+  padding: 0.75rem;
+  background: #f1f3f5;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #495057;
+  width: 100%;
+}
+
+.social:hover:not(:disabled) {
+  background: #e9ecef;
+  transform: translateY(-2px);
+}
+
+.loader {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

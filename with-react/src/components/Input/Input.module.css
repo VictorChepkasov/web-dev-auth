@@ -1,0 +1,45 @@
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  background: #f8f9fa;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input:focus {
+  border-color: #23a6d5;
+  box-shadow: 0 0 0 3px rgba(35, 166, 213, 0.2);
+  background: #fff;
+  outline: none;
+}
+
+.input.invalid {
+  border-color: #fa5252;
+  animation: shake 0.4s ease;
+}
+
+.error {
+  color: #fa5252;
+  font-size: 0.8rem;
+  min-height: 1rem;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
