@@ -99,14 +99,14 @@ const launchConfetti = (): void => {
 };
 
 // Именованная функция - главный обработчик сабмита
-function handleFormSubmit(event) {
+function handleFormSubmit(event: Event): void {
     event.preventDefault(); // Отменяем стандартную отправку
 
-    const emailInput = document.getElementById('email');
-    const passInput = document.getElementById('password');
-    const rememberCheckbox = document.getElementById('remember');
-    const submitBtn = document.getElementById('submit-btn');
-    const formStatus = document.getElementById('form-status');
+    const emailInput = document.getElementById('email') as HTMLInputElement;
+    const passInput = document.getElementById('password') as HTMLInputElement;
+    const rememberCheckbox = document.getElementById('remember') as HTMLInputElement;
+    const submitBtn = document.getElementById('submit-btn') as HTMLInputElement;
+    const formStatus = document.getElementById('form-status') as HTMLInputElement;
 
     const email = emailInput.value.trim();
     const password = passInput.value;
@@ -176,16 +176,21 @@ function handleFormSubmit(event) {
 document.addEventListener('DOMContentLoaded', () => {
     loadSavedData();
 
-    const form = document.getElementById('login-form');
+    const form = document.getElementById('login-form') as HTMLFormElement;
     // Использование обработчика событий
     form.addEventListener('submit', handleFormSubmit);
 
+    const emailInput = document.getElementById('email') as HTMLFormElement;
+    const passwordInput = document.getElementById('password') as HTMLFormElement;
+
     // Живая валидация при вводе (стрелочные функции)
-    document.getElementById('email').addEventListener('input', (e) => {
-        if (e.target.value && validateEmail(e.target.value)) clearError(e.target);
+    emailInput.addEventListener('input', (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        if (target.value && validateEmail(target.value)) clearError(target);
     });
 
-    document.getElementById('password').addEventListener('input', (e) => {
-        if (e.target.value && validatePassword(e.target.value)) clearError(e.target);
+    passwordInput.addEventListener('input', (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        if (target.value && validatePassword(target.value)) clearError(target);
     });
 });
